@@ -1,0 +1,62 @@
+@import '@fontsource-variable/mona-sans';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  background: #0e1016;
+  min-height: 100%;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+body {
+  font-family: 'Syne', sans-serif;
+  cursor: none;
+}
+
+a,
+button {
+  cursor: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Mona Sans Variable', sans-serif;
+}
+
+.hero-heading {
+  background: linear-gradient(180deg, #95979d 0%, #e4ded7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
