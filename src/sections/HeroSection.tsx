@@ -64,7 +64,7 @@ export default function HeroSection({ revealed = false }: HeroSectionProps) {
               <img
                 src={PORTRAIT_URL}
                 alt="Anes portrait"
-                className="w-[140px] select-none rounded-[22%] grayscale transition-all duration-500 hover:grayscale-0 sm:w-[180px] md:w-[220px]"
+                className="w-[140px] select-none rounded-[22%] transition-all duration-500 [@media(hover:hover)]:grayscale [@media(hover:hover)]:hover:grayscale-0 sm:w-[180px] md:w-[220px]"
                 draggable={false}
               />
             </a>

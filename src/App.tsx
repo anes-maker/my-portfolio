@@ -16,6 +16,15 @@ const PRELOAD_DURATION = 1400
 
 function App() {
   const [loading, setLoading] = useState(true)
+  const [hasFinePointer, setHasFinePointer] = useState(false)
+
+  useEffect(() => {
+    const mql = window.matchMedia('(hover: hover) and (pointer: fine)')
+    setHasFinePointer(mql.matches)
+    const onChange = (e: MediaQueryListEvent) => setHasFinePointer(e.matches)
+    mql.addEventListener('change', onChange)
+    return () => mql.removeEventListener('change', onChange)
+  }, [])
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
@@ -53,25 +62,29 @@ function App() {
         <ContactSection />
         <FooterSection />
 
-        <BlobCursor
-          blobType="circle"
-          fillColor="#E4DED7"
-          trailCount={2}
-          sizes={[50, 85]}
-          innerSizes={[18, 18]}
-          innerColor="rgba(228, 222, 215, 0.6)"
-          opacities={[0.3, 0.18]}
-          shadowColor="rgba(228, 222, 215, 0.4)"
-          shadowBlur={8}
-          shadowOffsetX={0}
-          shadowOffsetY={0}
-          filterStdDeviation={22}
-          useFilter
-          fastDuration={0.25}
-          slowDuration={0.6}
-          zIndex={9998}
-        />
-        <CustomCursor />
+        {hasFinePointer && (
+          <>
+            <BlobCursor
+              blobType="circle"
+              fillColor="#E4DED7"
+              trailCount={2}
+              sizes={[50, 85]}
+              innerSizes={[18, 18]}
+              innerColor="rgba(228, 222, 215, 0.6)"
+              opacities={[0.3, 0.18]}
+              shadowColor="rgba(228, 222, 215, 0.4)"
+              shadowBlur={8}
+              shadowOffsetX={0}
+              shadowOffsetY={0}
+              filterStdDeviation={22}
+              useFilter
+              fastDuration={0.25}
+              slowDuration={0.6}
+              zIndex={9998}
+            />
+            <CustomCursor />
+          </>
+        )}
       </div>
     </>
   )
